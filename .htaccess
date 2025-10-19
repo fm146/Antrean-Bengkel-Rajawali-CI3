@@ -1,0 +1,9 @@
+RewriteEngine On
+RewriteBase /antrean_bengkel_rajawali/
+
+# Jika file/folder ada, langsung akses tanpa rewrite
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Semua request lain diarahkan ke index.php
+RewriteRule ^(.*)$ index.php/$1 [L]
